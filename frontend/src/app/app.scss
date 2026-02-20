@@ -1,0 +1,40 @@
+:host {
+  display: block;
+}
+.layout {
+  min-height: 100vh;
+  background: #f9fafb;
+}
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: #e3f2fd !important;
+  color: #0d47a1 !important;
+  border-bottom: 1px solid #bbdefb;
+}
+.app-header .mat-icon {
+  color: #0d47a1;
+}
+.app-header a[mat-button] {
+  color: #0d47a1;
+  font-weight: 600;
+}
+.bottom-tabs {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  background: #fff;
+  box-shadow: 0 -2px 8px rgba(0,0,0,0.08);
+}
+.sidenav-container {
+  height: 100vh;
+}
+.sidenav {
+  width: 240px;
+}
+.spacer {
+  flex: 1;
+}

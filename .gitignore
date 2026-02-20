@@ -1,0 +1,25 @@
+# Node
+frontend/node_modules/
+backend/node_modules/
+
+# Build outputs
+frontend/dist/
+backend/dist/
+
+# Angular cache
+frontend/.angular/
+
+# Logs
+**/*.log
+
+# Environment files
+**/.env
+**/.env.local
+
+# IDE
+.DS_Store
+Thumbs.db
+.idea/
+
+# Coverage
+**/coverage/

@@ -1,0 +1,108 @@
+  <div class="container">
+    <form (ngSubmit)="onSubmit()" novalidate class="form">
+      <div class="row">
+        <mat-form-field appearance="outline" class="field">
+          <mat-label>Travel Date</mat-label>
+          <input matInput [matDatepicker]="picker" [(ngModel)]="dateObj" name="dateObj" [min]="minDate" (dateChange)="onDateChanged()" required placeholder="Select travel date" />
+          <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+          <mat-datepicker #picker></mat-datepicker>
+        </mat-form-field>
+      </div>
+      <div class="row">
+        <mat-form-field appearance="outline" class="field">
+          <mat-label>Mobile Number</mat-label>
+          <input matInput type="tel" maxlength="10" [(ngModel)]="mobile" name="mobile" required placeholder="Enter 10-digit mobile number" />
+        </mat-form-field>
+      </div>
+      <div class="row">
+        <mat-form-field appearance="outline" class="field">
+          <mat-label>Booking ID (for edit)</mat-label>
+          <input matInput type="text" [(ngModel)]="bookingId" name="bookingId" (blur)="loadExistingBooking()" placeholder="Paste existing ID to edit" />
+        </mat-form-field>
+      </div>
+    </form>
+
+    <section class="seat-section">
+      <div class="seat-header">
+        <span>Seat Selection (max 6) — {{ selected().length }} selected</span>
+        <button mat-raised-button color="primary" (click)="onSubmit()" [disabled]="!canSubmit()">Book / Update</button>
+      </div>
+      <div class="legend">
+        <span class="box available"></span> Available
+        <span class="box selected"></span> Selected
+        <span class="box booked"></span> Booked
+      </div>
+      <div class="grid">
+      @for (r of rows; track r) {
+        <div class="seat-row">
+          <button mat-stroked-button type="button" class="seat" matRipple
+            [@seatAnim]="isSelected(label('A', r)) ? 'selected' : 'default'"
+            [attr.aria-label]="'Seat ' + label('A', r) + (isBooked(label('A', r)) ? ' booked' : isSelected(label('A', r)) ? ' selected' : ' available')"
+            [attr.aria-disabled]="(isBooked(label('A', r)) && !isCurrentBookingSeat(label('A', r))) ? true : null"
+            [class.selected]="isSelected(label('A', r))"
+            [class.booked]="isBooked(label('A', r)) && !isCurrentBookingSeat(label('A', r))"
+            [disabled]="isBooked(label('A', r)) && !isCurrentBookingSeat(label('A', r))"
+            (click)="toggleSeat(label('A', r))"><mat-icon>event_seat</mat-icon> {{ label('A', r) }}</button>
+
+          <button mat-stroked-button type="button" class="seat" matRipple
+            [@seatAnim]="isSelected(label('B', r)) ? 'selected' : 'default'"
+            [attr.aria-label]="'Seat ' + label('B', r) + (isBooked(label('B', r)) ? ' booked' : isSelected(label('B', r)) ? ' selected' : ' available')"
+            [attr.aria-disabled]="(isBooked(label('B', r)) && !isCurrentBookingSeat(label('B', r))) ? true : null"
+            [class.selected]="isSelected(label('B', r))"
+            [class.booked]="isBooked(label('B', r)) && !isCurrentBookingSeat(label('B', r))"
+            [disabled]="isBooked(label('B', r)) && !isCurrentBookingSeat(label('B', r))"
+            (click)="toggleSeat(label('B', r))"><mat-icon>event_seat</mat-icon> {{ label('B', r) }}</button>
+
+          <div class="aisle"></div>
+
+          <button mat-stroked-button type="button" class="seat" matRipple
+            [@seatAnim]="isSelected(label('C', r)) ? 'selected' : 'default'"
+            [attr.aria-label]="'Seat ' + label('C', r) + (isBooked(label('C', r)) ? ' booked' : isSelected(label('C', r)) ? ' selected' : ' available')"
+            [attr.aria-disabled]="(isBooked(label('C', r)) && !isCurrentBookingSeat(label('C', r))) ? true : null"
+            [class.selected]="isSelected(label('C', r))"
+            [class.booked]="isBooked(label('C', r)) && !isCurrentBookingSeat(label('C', r))"
+            [disabled]="isBooked(label('C', r)) && !isCurrentBookingSeat(label('C', r))"
+            (click)="toggleSeat(label('C', r))"><mat-icon>event_seat</mat-icon> {{ label('C', r) }}</button>
+
+          <button mat-stroked-button type="button" class="seat" matRipple
+            [@seatAnim]="isSelected(label('D', r)) ? 'selected' : 'default'"
+            [attr.aria-label]="'Seat ' + label('D', r) + (isBooked(label('D', r)) ? ' booked' : isSelected(label('D', r)) ? ' selected' : ' available')"
+            [attr.aria-disabled]="(isBooked(label('D', r)) && !isCurrentBookingSeat(label('D', r))) ? true : null"
+            [class.selected]="isSelected(label('D', r))"
+            [class.booked]="isBooked(label('D', r)) && !isCurrentBookingSeat(label('D', r))"
+            [disabled]="isBooked(label('D', r)) && !isCurrentBookingSeat(label('D', r))"
+            (click)="toggleSeat(label('D', r))"><mat-icon>event_seat</mat-icon> {{ label('D', r) }}</button>
+        </div>
+      }
+      </div>
+    </section>
+
+    <section class="summary">
+      <mat-chip-set aria-label="Selected seats">
+        @for (s of selected(); track s) {
+          <mat-chip-row>{{ s }}</mat-chip-row>
+        }
+      </mat-chip-set>
+    </section>
+
+    <ng-template #confirmTpl>
+      <h3 mat-dialog-title>Booking Confirmed</h3>
+      <div mat-dialog-content>
+        <div><strong>Booking ID:</strong> {{ confirmation()?.id }}</div>
+        <div><strong>Travel Date:</strong> {{ confirmation()?.date }}</div>
+        <div><strong>Mobile:</strong> {{ confirmation()?.mobile }}</div>
+        <div><strong>Seats:</strong> {{ (confirmation()?.seats || []).join(', ') }}</div>
+      </div>
+      <div mat-dialog-actions align="end">
+        <button mat-button mat-dialog-close>Close</button>
+        <button mat-raised-button color="primary" (click)="goToList()">Go to Boarding List</button>
+      </div>
+    </ng-template>
+    <div class="cta-bar">
+      <div class="info">
+        <mat-icon>event_seat</mat-icon>
+        <span>{{ selected().length }} selected</span>
+      </div>
+      <button mat-raised-button color="primary" (click)="onSubmit()" [disabled]="!canSubmit()">Book / Update</button>
+    </div>
+  </div>

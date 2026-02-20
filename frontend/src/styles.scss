@@ -1,0 +1,99 @@
+html, body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: #f9fafb;
+}
+
+:root {
+  --brand-primary: #1976d2;
+  --brand-accent: #4CAF50;
+}
+.mat-mdc-raised-button.mat-primary, .mat-mdc-unelevated-button.mat-primary {
+  background-color: var(--brand-primary) !important;
+  color: #fff !important;
+}
+
+a {
+  text-decoration: none;
+}
+.mat-mdc-fab.mat-primary, .mat-mdc-mini-fab.mat-primary {
+  background-color: var(--brand-accent) !important;
+  color: #fff !important;
+}
+
+.mat-datepicker-content {
+  background-color: #f0f0f0;
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  padding: 16px;
+}
+.mat-calendar {
+  margin: 0 auto;
+  max-width: 320px;
+  background-color: #ffffff;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+.mat-calendar-header {
+  padding: 8px 12px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+}
+.mat-calendar-period-button {
+  font-weight: 600;
+  color: #333;
+  justify-self: center;
+  text-align: center;
+}
+.mat-calendar-previous-button,
+.mat-calendar-next-button {
+  color: var(--brand-primary);
+}
+.mat-calendar-body-cell {
+  padding: 4px;
+  border-radius: 4px;
+  transition: background-color 0.2s ease-in-out;
+}
+.mat-calendar-body-cell:not(.mat-calendar-body-disabled) {
+  cursor: pointer;
+}
+.mat-calendar-body-cell:not(.mat-calendar-body-disabled):hover {
+  background-color: #e0e0e0;
+}
+.mat-calendar-body-cell-content {
+  width: 36px;
+  height: 36px;
+  line-height: 36px;
+  border-radius: 6px;
+  display: inline-block;
+}
+.mat-calendar-body-selected {
+  background-color: var(--brand-primary) !important;
+  color: #fff !important;
+  border-color: var(--brand-primary) !important;
+}
+.mat-calendar-body-today {
+  border: 1px solid var(--brand-primary) !important;
+  background-color: #e3f2fd !important;
+}
+
+.mat-icon {
+  vertical-align: middle;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (max-width: 480px) {
+  .mat-datepicker-content {
+    padding: 12px;
+  }
+  .mat-calendar {
+    max-width: 100%;
+    width: 100%;
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "bus-booking-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Bus Ticket Booking System backend (Express, in-memory storage)",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node src/server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}
